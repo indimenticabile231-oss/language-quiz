@@ -1,0 +1,67 @@
+<!doctype html><html lang="zh-CN"><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>十语种教学素材库与练习网页制作指南</title>
+<style>
+*{box-sizing:border-box}body{margin:0;color:#172d40;font:16px/1.7 "Alibaba PuHuiTi 3.0","PingFang SC","Microsoft Yahei",sans-serif;overflow-wrap:anywhere}main,header div,nav div{max-width:1070px;margin:auto;padding:0 24px}header{background:linear-gradient(110deg,#00265c,#116dac);color:white;padding:24px 0}h1,h2,h3,p{margin:0 0 10px}h1{font-size:31px;line-height:1.35}header p{margin:0;color:#dbf2ff}nav{background:#eff6fc}nav div{display:flex;gap:30px;padding-block:12px}a,h3{color:#0067aa}nav a{text-decoration:none;font-weight:bold}section{padding:26px 0;border-bottom:1px solid #cddde9}h2{color:#00265c;font-size:24px}label{display:block;color:#124369;font-weight:bold}input,textarea,select,button{font:inherit;padding:9px 12px;border:1px solid #9db7cc;border-radius:5px;color:#132e47;background:white;width:100%;font-weight:400}textarea{display:block;resize:vertical;line-height:1.55}button{width:auto;cursor:pointer;color:#0063a3;border-color:#0063a3;font-weight:600}button:hover,button.primary{background:#0064a7;color:white}.flex{display:flex;gap:12px;flex-wrap:wrap;align-items:center;margin:12px 0}.grid{display:grid;grid-template-columns:1fr 1fr;gap:15px 24px;margin:15px 0}.grid>*{min-width:0}#examples{padding:16px 20px;background:#f1f7fc;border-left:4px solid #1474b8;font-size:18px}#examples p:last-child{margin:0}#examples bdi{display:inline-block;font-size:22px;margin-right:10px}summary{color:#005f9d;cursor:pointer;font-weight:bold;margin:12px 0}small,footer{color:#506981}footer{padding:22px 0 60px}code{color:#004f8a;background:#edf5fc;padding:2px 4px}li{margin:8px 0}ol{padding-left:24px}#status{position:fixed;bottom:12px;left:50%;transform:translateX(-50%);width:max-content;max-width:94%;background:#0b385a;color:white;border-radius:6px;padding:10px 16px}#status:empty{display:none}b{color:#003666}#langs{display:grid;grid-template-columns:repeat(5,1fr);gap:7px}#langs button{padding:6px 1px}button[aria-pressed=true]{background:#003d76;color:white;border-color:#003d76}.guide{background:#f0f7fc;padding:16px 22px;margin-top:18px}select{cursor:pointer}
+@media(max-width:680px){main,header div,nav div{padding-inline:16px}nav div{gap:0;justify-content:space-between;font-size:14px}h1{font-size:23px}h2{font-size:21px}.grid{grid-template-columns:1fr;gap:10px}#langs button{font-size:15px}#examples{padding:12px;font-size:16px}.flex{gap:8px}button{padding:9px}header{padding:19px 0}section{padding:20px 0}}
+</style>
+<header><div><h1>语言练习网页的设计与发布</h1><p>人工智能在外语研究与教学中的应用实践　·　十语种教学素材库</p></div></header>
+<nav><div><a href="#pick">选取样本</a><a href="#generate">生成网页</a><a href="#publish">注册与发布</a><a href="#submit">微信群提交</a></div></nav>
+<main>
+<section id="pick"><h2>01　选择教学内容</h2><p>选一个知识点，为你的学生制作 5 道有解析、可重练的单选题。建议用电脑制作、手机试答。课前先<a href="#publish">注册 GitHub 并验证邮箱</a>。</p>
+<div id="langs"></div>
+<div class="flex"><button id="gram">语法样本</button><button id="word">词汇样本</button></div>
+<div id="examples"></div>
+<div class="flex"><button id="cpS">只复制样本</button><button id="custom">编辑样本</button></div>
+<label id="editbox" hidden>样本内容<textarea id="sample" rows="5"></textarea></label>
+<small>样本均为教学拟例。切换语种或类型会载入新样本，同时更新知识点和目标。</small>
+<div class="grid"><label>学科或语种<input id="subject"></label><label>学习者及水平<input id="level" value="初级学习者，已学过本课内容"></label><label>知识点<input id="topic"></label><label>学习目标<input id="goal"></label></div>
+</section>
+<section id="generate"><h2>02　生成与测试</h2>
+<p>下方提示词已根据上面的内容填写。复制后发到豆包、千问或 DeepSeek 等平台的新对话。若有代码或网页预览功能，可先试答。</p>
+<div class="flex"><button class="primary" id="cpP">复制完整提示词</button><button id="cpT">复制空白模板</button></div>
+<details id="pview"><summary>查看或修改本次提示词</summary><textarea id="prompt" rows="14"></textarea><small>更改上方教学信息会重新生成提示词。</small></details>
+<h3>保存为 index.html</h3><p>如果平台提供完整 HTML 文件，可直接下载并确认文件名。若只返回代码，复制整个代码块，粘贴到下方。代码不完整时请模型重新输出，避免拼接多个版本。</p>
+<textarea id="htmlcode" rows="4" aria-label="完整网页代码" spellcheck="false" placeholder="从 &lt;!DOCTYPE html&gt; 到 &lt;/html&gt;，只粘贴练习网页代码"></textarea>
+<div class="flex"><button id="download" class="primary">下载 index.html</button><small>本工具仅保存文本，不运行粘贴的代码。</small></div>
+<p id="check" role="alert"></p>
+<p><b>本地验收</b>　确认代码中没有陌生外链、数据上传或索要权限的内容，再用浏览器打开文件。逐题核对例句、唯一答案和错项解释。试一次漏答，再故意答错 1 题，确认得 4/5，重练时仅剩 1 题。全部重做并答对，确认得 5/5。</p>
+<details><summary>网页出错时的追问模板</summary><p id="fix">我在【设备及浏览器】中执行【操作步骤】，预期【正常结果】，实际出现【错误现象】。请找出原因，保留其他题目和功能，输出一份修正后可直接替换的完整 index.html，不要只给修改片段。</p><button id="cpF">复制追问模板</button></details>
+</section>
+<section id="publish"><h2>03　注册 GitHub 并发布练习</h2>
+<p><b>公开范围</b>　以下使用免费账户的公开仓库。网页、源代码和答案均可公开查看。仅用自编或有权公开的材料，不放姓名、学号、真实作业、联系方式或密钥。只上传自己生成的练习文件。</p>
+<ol>
+<li><b>注册并验证邮箱。</b> 打开 <a href="https://github.com/signup" target="_blank" rel="noopener">GitHub 注册页</a>，按提示填写邮箱、密码和用户名，完成验证，查收验证邮件并登录。用户名会出现在网址中。已有账号可直接登录。</li>
+<li><b>新建仓库。</b> 打开 <a href="https://github.com/new" target="_blank" rel="noopener">New repository</a>，Owner 选个人账户，Repository name 填 <code>language-quiz</code>，选择 <b>Public</b>，开启 <b>Add README</b>，点击 <b>Create repository</b>。</li>
+<li><b>上传文件。</b> 在仓库的 Code 首页点击 <b>Add file → Upload files</b>，拖入 <code>index.html</code>，选择提交至 main，点击 <b>Commit changes</b>。回到文件列表，确认 index.html 与 README.md 在同一层。不要上传压缩包、整个文件夹或本指南。</li>
+<li><b>开启 Pages。</b> 在该仓库打开 <b>Settings → Pages</b>。在 Build and deployment 的 Source 下选 <b>Deploy from a branch</b>，Branch 选 <b>main</b>，文件夹选 <b>/ (root)</b>，点 <b>Save</b>。若默认分支名称不同，请选存放文件的实际分支。</li>
+<li><b>获取网址。</b> 等待部署，刷新 Pages 页面，点 <b>Visit site</b>，打开成品后复制浏览器地址。示例为 <code>https://用户名.github.io/language-quiz/</code>。若仍显示 404，先看 Actions 中的部署进度，再检查文件名是否为小写、是否多出 .txt、发布分支和根目录是否正确。</li>
+</ol>
+<details><summary>不用下载文件的办法，以及发布后如何修改</summary><p>仓库首页选 Add file → Create new file，文件名填 index.html，粘贴完整代码，去掉代码块首尾的三反引号，提交至 main。若文件已存在，在仓库点开 index.html，点铅笔图标，替换全部代码并 Commit changes。等部署完成，再打开原网址刷新。</p></details>
+</section>
+<section id="submit"><h2>04　提交到课程微信群</h2><p>先把发布网址发给微信“文件传输助手”，在手机微信中点开，完成一轮答题。确认能看到结果后，粘贴网址并复制群消息，发送到课程微信群。</p>
+<label>GitHub Pages 成品网址<input type="url" id="url" placeholder="https://yourname.github.io/language-quiz/"></label>
+<div class="guide" id="message" style="white-space:pre-wrap"></div>
+<div class="flex"><button id="cpM" class="primary">复制微信群消息</button></div><p id="warning" role="alert"></p>
+<p>若微信内打不开，可尝试右上角菜单中的“在浏览器打开”。若当前网络无法访问 GitHub，先保留本地文件，待网络可用时再完成发布和提交。</p>
+</section>
+<footer>本页可离线选材和保存代码，不会自动上传或发送消息。关闭前请保存修改。<br>GitHub 官方说明　<a href="https://docs.github.com/en/account-and-profile/how-tos/account-management/creating-an-account-on-github">账号注册</a>　<a href="https://docs.github.com/en/repositories/working-with-files/managing-files/adding-a-file-to-a-repository">文件上传</a>　<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/configuring-a-publishing-source-for-your-github-pages-site">发布设置</a>　<a href="https://docs.github.com/en/pages/getting-started-with-github-pages/creating-a-github-pages-site">网站创建</a></footer></main>
+<div role="status" id="status"></div>
+<script>
+const data=[["英语", "一般过去时与一般现在时", "区分日常习惯与昨天发生的动作", "I walk to school every day. 我每天步行上学。", "I walked to school yesterday. 我昨天步行上学。", "图书馆借还", "borrow 借入 / lend 借出 / return 归还", "I borrowed a book from Ben. 我向本借了书。", "Ben lent me a book. 本借给我一本书。", "I returned it yesterday. 我昨天还了书。"], ["法语", "去往地点的介词缩合", "根据地点名词的冠词选择 au 或 à la", "Je vais au musée. 我去博物馆。", "Je vais à la gare. 我去火车站。", "城市交通", "la gare 火车站 / le quai 站台 / le billet 车票", "J’arrive à la gare. 我到火车站了。", "J’attends sur le quai. 我在站台上等候。", "Je voudrais un billet pour Lyon. 我想买一张去里昂的车票。"], ["日语", "动作场所与存在场所", "根据谓语选择表示场所的「で」或「に」", "図書館で本を読みます。我在图书馆看书。", "図書館に学生がいます。图书馆里有学生。", "物品借还", "借りる 借入 / 貸す 借出 / 返す 归还", "友達に辞書を借りました。我向朋友借了词典。", "妹に傘を貸しました。我把伞借给了妹妹。", "図書館に本を返しました。我把书还给了图书馆。"], ["西班牙语", "存在与位置", "用 hay 引入事物，用 está 定位已知的单数事物", "Hay una farmacia cerca de aquí. 附近有一家药店。", "La farmacia está frente al banco. 那家药店在银行对面。", "城市设施", "la farmacia 药店 / la panadería 面包店 / la biblioteca 图书馆", "Compro medicinas en la farmacia. 我在药店买药。", "Compro pan en la panadería. 我在面包店买面包。", "Leo en la biblioteca. 我在图书馆看书。"], ["俄语", "地点与方向", "区分 в 后表示地点的前置格和表示去向的第四格", "Я учусь в школе. 我在学校读书。", "Я иду в школу. 我正步行去学校。", "日常学习", "читать 阅读 / писать 书写 / слушать 听", "Я читаю книгу. 我在读书。", "Я пишу письмо. 我在写信。", "Я слушаю музыку. 我在听音乐。"], ["德语", "双向介词 in 的格支配", "根据所在位置和移动目的地选择第三格或第四格", "Ich bin in der Bibliothek. 我在图书馆。", "Ich gehe in die Bibliothek. 我去图书馆。", "乘车出行", "einsteigen 上车 / umsteigen 换乘 / aussteigen 下车", "Ich steige in den Bus ein. 我上公交车。", "Ich steige hier um. 我在这里换乘。", "Ich steige am Bahnhof aus. 我在火车站下车。"], ["阿拉伯语", "指示词的性别配合", "根据近指单数名词的语法性别选择 هذا 或 هذه", "هذا كتاب جديد. 这是一本新书。", "هذه حقيبة جديدة. 这是一个新包。", "教室物品", "كتاب 书 / قلم 笔 / حقيبة 包", "أقرأ كتابًا. 我读一本书。", "أكتب بالقلم. 我用笔写字。", "أضع الكتاب في الحقيبة. 我把书放进包里。"], ["韩语", "处所助词", "根据存在或动作发生的场所选用 에 或 에서", "도서관에 있어요. 我在图书馆。", "도서관에서 공부해요. 我在图书馆学习。", "穿戴动词", "입다 穿衣服 / 신다 穿鞋袜 / 쓰다 戴帽子", "코트를 입어요. 穿大衣。", "운동화를 신어요. 穿运动鞋。", "모자를 써요. 戴帽子。"], ["意大利语", "定冠词与名词", "根据阳性单数名词的起始音选择 il、lo 或 l’", "il libro 这本书；lo studente 这名男学生。", "l’amico 这位男性朋友。", "餐厅用语", "il menù 菜单 / il conto 账单 / l’acqua 水", "Posso vedere il menù? 可以看一下菜单吗？", "Il conto, per favore. 请结账。", "Vorrei dell’acqua. 我想要一些水。"], ["中文（国际中文）", "动作顺序", "根据实际先后关系使用“先……再……”", "我先洗手，再吃饭。洗手在吃饭之前。", "先坐地铁，再换公交车。第一段坐地铁。", "商品量词", "盒 盒装 / 瓶 瓶装 / 袋 袋装", "牛奶装在纸盒里，我买了两盒。", "果汁装在玻璃瓶里，她买了一瓶。", "面包按袋卖，我买了三袋。"]],template="请以【学科或语种】教师的身份，为【学习者及水平】设计一份手机端自主练习。\n知识点为【语法点或词汇组】。完成后，学习者能【可观察的学习目标】。\n教学样本如下\n【粘贴词义、例句、对译或使用条件】\n\n请围绕同一目标编写 5 道四选一单选题。前 2 题检查理解，中间 2 题放入日常情境辨析，最后 1 题换一个新场景检验迁移。用目标语呈现例句，用中文写说明和解析。使用样本以外的新例句，保持难度相近。用语境排除其他合理答案，每题只有一个最佳答案。若无法排除多解，请先改写题干。干扰项体现常见误用，正确选项位置分散。\n\n请直接输出完整的 index.html 文件，从 <!DOCTYPE html> 到 <\/html>，不要省略代码。将 CSS、JavaScript 和题目全部内嵌，使用 UTF-8 和移动端视口，离线可用，不依赖外部资源，不登录、不收集个人信息。阿拉伯语片段请单独使用从右到左排版，中文说明保持从左到右。\n\n页面显示标题、学习目标和答题进度。选项可整行点击，交卷前可改选，不提前显示答案。漏答时提示题号并定位。交卷后显示得分和总题数，每题 1 分，逐题标出所选项、正确答案，解释正确依据及其余选项不合适的原因。提供“只练错题”和“全部重做”。错题重练只计算本轮得分，分母为本轮题数，全对时隐藏错题按钮。重做时清除旧答案与旧解析。\n\n输出前检查题目与答案索引是否一致，并检查漏答、全对、答错后重练和全部重做四种情况。只输出一个完整网页的代码。\n",$=id=>document.getElementById(id),val=id=>$(id).value.trim();
+let lang=0,mode=0,timer;
+function toast(t){$('status').textContent=t;clearTimeout(timer);timer=setTimeout(()=>$('status').textContent='',2900)}
+async function copy(t){try{await navigator.clipboard.writeText(t)}catch(e){let x=document.createElement('textarea');x.value=t;x.style='position:fixed;left:5%;top:20%;width:90%;height:50%;z-index:100';document.body.append(x);x.select();let ok=false;try{ok=document.execCommand('copy')}catch{}if(!ok){x.onblur=()=>x.remove();toast('请手动复制所选文字，点空白处关闭');return}x.remove()}toast('已复制')}
+function msg(){$('message').textContent=[val('subject'),val('topic'),val('level')].join('｜')+'\n'+(val('url')||'【粘贴已试答的网页链接】');$('warning').textContent=''}
+function refresh(){let keys=['subject','level','topic','goal','sample'],i=0;$('prompt').value=template.replace(/【[^】]*】/g,m=>val(keys[i++])||m);msg()}
+function load(){let d=data[lang],a=mode?5:1,lines=d.slice(a+2,mode?10:5);$('subject').value=d[0];$('topic').value=d[a];$('goal').value=mode?'在相应情境中正确选用下列词汇':d[2];$('sample').value=[d[a],d[a+1],...lines].join('\n');$('editbox').hidden=true;$('editbox').style.display='none';$('examples').hidden=false;$('examples').replaceChildren();for(let line of [d[a],d[a+1],...lines]){let p=document.createElement('p');if(lang===6){line.split(/([\u0600-\u06ff]+(?: +[\u0600-\u06ff]+)*)/).forEach((part,i)=>{if(i%2){let b=document.createElement('bdi');b.dir='rtl';b.lang='ar';b.textContent=part;p.append(b)}else p.append(part)})}else p.textContent=line;if(line===d[a]){p.style.fontWeight=700;p.style.color='#00265c'}$('examples').append(p)}
+Array.from($('langs').children).forEach((v,j)=>v.setAttribute('aria-pressed',lang===j));['gram','word'].forEach((v,j)=>$(v).setAttribute('aria-pressed',mode===j));refresh()}
+data.forEach((d,j)=>{let b=document.createElement('button');b.textContent=j===9?'中文':d[0];b.onclick=()=>{lang=j;load()};$('langs').append(b)});
+$('word').onclick=()=>{mode=1;load()};$('gram').onclick=()=>{mode=0;load()};
+$('custom').onclick=()=>{$('editbox').hidden=false;$('editbox').style.display='block';$('examples').hidden=true;$('sample').focus()};
+for(let id of ['sample','subject','level','topic','goal'])$(id).oninput=refresh;
+$('cpS').onclick=()=>copy(val('sample'));$('cpP').onclick=()=>copy(val('prompt'));$('cpT').onclick=()=>copy(template);$('cpF').onclick=()=>copy($('fix').textContent);
+$('download').onclick=()=>{let text=val('htmlcode').replace(/^\x60{3}(?:html)?\s*/i,'').replace(/\s*\x60{3}$/,'').trim();
+if(!/^(?:<!doctype\s+html\s*>\s*)?<html\b/i.test(text)||!/<\/html>$/i.test(text)||!/<body\b/i.test(text)||!/<script\b/i.test(text)){$('check').textContent='请粘贴完整的交互网页代码，检查 html、body、script 和结尾标签。';return}
+let a=document.createElement('a'),url=URL.createObjectURL(new Blob([text],{type:'text/html;charset=utf-8'}));a.href=url;a.download='index.html';document.body.append(a);a.click();a.remove();setTimeout(()=>URL.revokeObjectURL(url),30000);$('check').textContent='已生成文件。请检查下载目录中的文件名，并自行试答。'};
+$('url').oninput=msg;$('cpM').onclick=()=>{if(!/^https:\/\/[a-z0-9-]+\.github\.io\/[^\s]+$/i.test(val('url'))){$('warning').textContent='请填写 Visit site 打开的项目网址，格式为 https://用户名.github.io/仓库名/，不要填 github.com 仓库地址。';return}copy($('message').textContent)};load();
+</script></html>
